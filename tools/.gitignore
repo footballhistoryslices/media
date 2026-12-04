@@ -1,0 +1,10 @@
+# generated files and local dependencies; finished media lives in the month folders
+__pycache__/
+node_modules/
+package-lock.json
+build*/
+out*/
+review*/
+reel/frames/
+reel/quiz.mp4
+batch.md
