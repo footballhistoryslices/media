@@ -178,14 +178,16 @@ post(15,'2000','Stat of the Day · No. 012','91,648 at a women\'s club match','s
 
 post(15,'0000','Strange But True','Barbados 4–2 Grenada (1994)','sbt-barbados',
  cap('They scored an own goal on purpose. 🙃',
-  ['In a 1994 Caribbean Cup qualifier, a golden goal counted double and Barbados needed to win by 2. Leading 2-1 with minutes left, they put the ball into their own net to force extra time.',
-   'For the last minutes, Grenada could go through by scoring at either end, so Barbados defended both goals. Then Trevor Thorne scored the golden goal: 4-2, and Barbados went through.'],
+  ['In a 1994 Caribbean Cup qualifier, Barbados had to beat Grenada by 2 goals. No match could end in a draw, and a golden goal in extra time counted as 2.',
+   'Winning only 2-1 with about 3 minutes left, Barbados put the ball into their own net to force extra time.',
+   'For the rest of normal time, a 3-2 for either team would send Grenada through. So Grenada tried to score at either end, and Barbados defended both goals. Then Trevor Thorne\'s golden goal made it 4-2.'],
   "What's the strangest competition rule you know?", '#footballhistory #strangebuttrue #Barbados #Grenada'),
- ['Strange But True card: Barbados 4–2 Grenada, 27 January 1994. Two goals with arrows pointing at both ends, explaining that a golden goal counted double and Barbados scored a deliberate own goal.'],
+ ['Strange But True card: Barbados 4–2 Grenada, 27 January 1994. No draws were allowed. With 3 minutes left Barbados scored a deliberate own goal, then defended both goals until extra time, where Trevor Thorne scored a golden goal that counted double.'],
  [('When Barbados & Grenada both tried to score deliberate own-goals - Planet Football','https://www.planetfootball.com/nostalgia/when-barbados-grenada-both-tried-to-score-deliberate-own-goals'),
   ('Barbados 4–2 Grenada (Wikipedia, cross-check)','https://en.wikipedia.org/wiki/Barbados_4%E2%80%932_Grenada'),
-  ('Snopes: the Barbados v Grenada own goal','https://www.snopes.com/sports/soccer/barbados.asp')],
- 'Weekday: Thursday 27 January 1994. No official source found, only media and reference ones, and they differ on small details, so no extra-time minute is given.')
+  ('Snopes: the Barbados v Grenada own goal','https://www.snopes.com/sports/soccer/barbados.asp'),
+  ('CLASSIC GAMES: BARBADOS V GRENADA, JANUARY 1994','https://somegreengrassandaball.wordpress.com/2019/01/02/classic-games-barbados-v-grenada-january-1994/')],
+ 'Weekday: Thursday 27 January 1994. The organisers required a winner in every match; with no goal in extra time it would have gone to penalties. No official source found, only media, reference and fan ones. "About 3 minutes left" follows two sources (one says the last five minutes). Sources differ on who scored to make it 2-1, so the post does not say.')
 
 # ---- Wed 16 Dec ----
 post(16,'1500','This Day in History · No. 013','Club América win their 13th title (2018)','thisday-america',

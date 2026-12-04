@@ -290,16 +290,20 @@ def mini_goal(x, y):
     return f'<g stroke="{INK}" fill="none">{net}<path d="M{x} {y+90} V{y} H{x+204} V{y+90}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/></g>'
 both = (mini_goal(78, 20) + mini_goal(78, 260) + ball(180, 185, 32, GOLD)
         + f'<g fill="none" stroke="{INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M180 144 V122 M164 136 L180 120 L196 136"/><path d="M180 226 V248 M164 234 L180 250 L196 234"/></g>')
+def step(label, text, box, fg, accent, extra=''):
+    return (f'<div style="display:flex;align-items:center;gap:26px;background:{box};color:{fg};border-radius:16px;padding:18px 28px">'
+            f'<div style="width:190px;flex:none;font-family:Anton,sans-serif;font-size:46px;line-height:1.08;color:{accent}">{label}</div>'
+            f'<div style="flex:1;min-width:0;font-size:31px;font-weight:700;line-height:1.36">{text}</div>{extra}</div>')
+goals = f'<svg role="img" aria-label="Two goals, one at each end" viewBox="60 5 240 360" style="width:104px;height:156px;flex:none">{both}</svg>'
 out['sbt-barbados'] = page(f'''<div style="width:1080px;height:1350px;box-sizing:border-box;padding:72px;background:#F3ECDD;color:#16201B;font-family:Inter,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
-<svg role="img" aria-label="Two goals with arrows showing a ball that could go either way" viewBox="0 0 360 370" style="position:absolute;left:640px;top:155px;width:360px;height:370px">{both}</svg>
-<div style="display:flex;justify-content:space-between;align-items:center;position:relative">{tag('STRANGE BUT TRUE', True)}<div style="font-family:Anton,sans-serif;font-size:28px;letter-spacing:3px;opacity:.55">27 JANUARY 1994</div></div>
-<div style="margin-top:96px;font-family:Anton,sans-serif;font-size:330px;line-height:.85;color:#0F3B2E;position:relative">4–2</div>
-<div style="margin-top:28px;font-family:Anton,sans-serif;font-size:66px;line-height:1.05;position:relative">BARBADOS v GRENADA</div>
-<div style="margin-top:8px;font-family:'DM Serif Display',serif;font-style:italic;font-size:40px;color:#0F3B2E;position:relative">Caribbean Cup qualifier. Barbados needed to win by 2</div>
-<div style="margin-top:34px;display:flex;flex-direction:column;gap:18px;position:relative">
-{chip('×2', 'A golden goal in extra time counted as 2 goals', GREEN, CREAM, GOLD, 170, 84)}
-{chip('2–2', 'At 2–1 up, Barbados scored an own goal on purpose to force extra time', '#16201B', CREAM, GOLD, 170, 84)}
-{chip('⇅', 'Grenada could go through by scoring at either end, so Barbados defended both', '#FBF7EE;border:3px solid #16201B', '#16201B', GREEN, 170, 84)}
+<div style="display:flex;justify-content:space-between;align-items:center">{tag('STRANGE BUT TRUE', True)}<div style="font-family:Anton,sans-serif;font-size:28px;letter-spacing:3px;opacity:.55">27 JANUARY 1994</div></div>
+<div style="margin-top:22px;display:flex;align-items:center;gap:38px"><div style="font-family:Anton,sans-serif;font-size:184px;line-height:1;color:#0F3B2E;white-space:nowrap">4–2</div>
+<div><div style="font-family:Anton,sans-serif;font-size:56px;line-height:1.1">BARBADOS<br>v GRENADA</div><div style="margin-top:8px;font-family:'DM Serif Display',serif;font-style:italic;font-size:36px;line-height:1.2;color:#0F3B2E">Barbados had to win by 2<br>to go through</div></div></div>
+<div style="margin-top:20px;border:3px solid #16201B;border-radius:16px;background:#FBF7EE;padding:16px 28px 20px;font-size:31px;line-height:1.36"><b style="font-family:Anton,sans-serif;font-weight:400;letter-spacing:2px;color:#0F3B2E">THE ODD RULES</b><br>No draws allowed. A level match went to extra time, where the first goal won and <b>counted as 2</b>.</div>
+<div style="margin-top:16px;margin-bottom:24px;display:flex;flex-direction:column;gap:12px">
+{step('3 MINUTES<br>LEFT', 'Winning only 2–1, Barbados scored an own goal on purpose to force extra time.', GREEN, CREAM, GOLD)}
+{step('LAST 3<br>MINUTES', 'A 3–2 for either team would now send Grenada through. They tried to score at either end, so <u>Barbados defended both goals</u>.', '#16201B', CREAM, GOLD, goals.replace(INK, CREAM))}
+{step('EXTRA<br>TIME', 'Trevor Thorne scored. It counted double: 4–2. Barbados went through.', GREEN, CREAM, GOLD)}
 </div>
 <div style="flex:1"></div>
 {footer(False, 'Sources: Planet Football, Snopes')}</div>''')
