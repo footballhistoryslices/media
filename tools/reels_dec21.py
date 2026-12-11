@@ -156,7 +156,7 @@ news('td-boxingday', '2026-12-26_1500_thisday-boxingday.mp4', 'THURSDAY · 26 DE
     P(3.4, h('66 GOALS<br>IN ONE DAY') + s('10 First Division matches. One unbelievable Boxing Day.'),
       ''.join(ball(130 + (i % 11) * 82 + (i // 11) * 3, 1110 + (i // 11) * 82, 34, NI) for i in range(66))),
     P(4.6, h('10–1, 8–2,<br>6–1, 6–1', 'h2'),
-      tally([('FULHAM', '10–1', 'IPSWICH'), ('BLACKBURN', '8–2', 'WEST HAM'), ('BURNLEY', '6–1', 'MAN UTD'), ('LIVERPOOL', '6–1', 'STOKE'), ('BLACKPOOL', '1–5', 'CHELSEA')], 800)
+      tally([('FULHAM', '10–1', 'IPSWICH'), ('WEST HAM', '2–8', 'BLACKBURN'), ('BURNLEY', '6–1', 'MAN UTD'), ('LIVERPOOL', '6–1', 'STOKE'), ('BLACKPOOL', '1–5', 'CHELSEA')], 800)
       + fig('striker_shot', 90, 1290, 340, NI) + fig('celebrate', 640, 1290, 340, NI), top=520),
     P(4.4, h('AND THE REST', 'h2'),
       tally([('WEST BROM', '4–4', 'SPURS'), ('FOREST', '3–3', 'SHEFF UTD'), ('WOLVES', '3–3', 'VILLA'), ('SHEFF WED', '3–0', 'BOLTON'), ('LEICESTER', '2–0', 'EVERTON')], 700)
