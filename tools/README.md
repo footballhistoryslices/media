@@ -39,6 +39,18 @@ the ones you need into `pics/` first.
 Check three frames by eye (question, countdown, reveal) and that all four options are the same colour
 before the reveal.
 
+## Slideshow reels (reel/slideshow.py)
+
+Builds 1080x1920 multi-panel reels from a data file, for every series except the quiz. `reels_dec21.py` is a
+worked example (20 reels). Run from `tools/` with `SCRATCH` set (audio in `$SCRATCH/audio`, output in
+`$SCRATCH/out`, still frames in `$SCRATCH/stills`):
+
+    SCRATCH=/some/dir python3 reel/slideshow.py reels_dec21.py [slug ...] --stills   # check layout first
+    SCRATCH=/some/dir python3 reel/slideshow.py reels_dec21.py [slug ...]            # render mp4s
+
+`--stills` writes one PNG per panel and prints art/text overlap warnings. A full batch takes about 8 minutes,
+so run it in the background. `reel/quiz_dec23.html` is the quiz template with the question of 23 Dec 2026.
+
 ## Conventions
 
 - Media file names: `<date>_<HHMM>_<name>.<ext>` using the day and time the post goes out, in the
