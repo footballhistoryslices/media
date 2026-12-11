@@ -52,11 +52,11 @@ def s(t, d=None): return f'<div class="s{" r" if d is not None else ""}"' + (f' 
 def m(t, d=None): return f'<div class="m{" r" if d is not None else ""}"' + (f' data-d="{d}"' if d is not None else '') + f'>{t}</div>'
 
 def news(slug, file, date, panels):
-    REELS.append(dict(slug=slug, file=file, theme='news', date=date, track='igotyou.mp4', start=20, panels=panels))
+    REELS.append(dict(slug=slug, file=file, theme='news', date=date, panels=panels))
 def stat(slug, file, panels):
-    REELS.append(dict(slug=slug, file=file, theme='green', tag='STAT OF THE DAY', track='igotyou.mp4', start=20, panels=panels))
-def pool(slug, file, tag, theme, panels, start=0):
-    REELS.append(dict(slug=slug, file=file, theme=theme, tag=tag, track='feelsgood.mp4', start=start, panels=panels))
+    REELS.append(dict(slug=slug, file=file, theme='green', tag='STAT OF THE DAY', panels=panels))
+def pool(slug, file, tag, theme, panels):
+    REELS.append(dict(slug=slug, file=file, theme=theme, tag=tag, panels=panels))
 
 def stadium(y, ink, gold=GOLD, ghost=False):
     """A plain stadium with two domed towers; y = ground line."""
@@ -278,7 +278,7 @@ pool('gone-wembley', '2026-12-23_0000_gone-wembley.mp4', 'GONE BUT NOT FORGOTTEN
     P(4.2, h('7 OCTOBER<br>2000', 'h2') + s('England 0, Germany 1.', .3) + m('Dietmar Hamann scored the last goal at the old ground.', 1.2),
       far(INK) + fig('striker_shot', 60, 940, 660, INK)),
     P(4.0, h('2003', 'h') + s('The towers came down. The new Wembley opened in 2007.', .3) + m('What is your first Wembley memory?', 1.4), stadium(1580, INK, ghost=True)),
-], start=30)
+])
 
 # ====================================================================== ORIGIN STORY
 def spot(y=1520): return goal(240, y - 150, 600, INK, 300) + ground(y - 150, INK) + ball(540, y, 34, INK)
@@ -289,7 +289,7 @@ pool('origin-penalty', '2026-12-25_0000_origin-penalty.mp4', 'ORIGIN STORY', 'cr
     P(4.0, h('“THE DEATH<br>PENALTY”', 'h2') + s('That is what the press called it.', .3), fig('manager_point', 90, 900, 740, INK) + ball(870, 1540, 52)),
     P(4.4, h('2 JUNE 1891', 'h2') + s('The penalty kick became part of the laws.', .3) + m('135 years later, it still decides finals.', 1.6),
       far(INK) + fig('striker_shot', 50, 900, 690, INK)),
-], start=50)
+])
 
 # ====================================================================== STRANGE BUT TRUE
 pool('sbt-beachball', '2026-12-26_0000_sbt-beachball.mp4', 'STRANGE BUT TRUE', 'cream', [
@@ -304,7 +304,7 @@ pool('sbt-beachball', '2026-12-26_0000_sbt-beachball.mp4', 'STRANGE BUT TRUE', '
       fig('fans', 90, 860, 900, INK) + beach(540, 1010, 80)),
     P(4.2, h('IT SHOULD NOT<br>HAVE STOOD', 'h2') + s('The laws say the referee stops play for outside interference.', .3),
       fig('manager_point', 160, 900, 740, INK)),
-], start=70)
+])
 
 # ====================================================================== THEN VS NOW
 def dots(n, x, y, cols, r, gap, fill):
@@ -321,7 +321,7 @@ pool('tvn-europeancup', '2026-12-27_0000_thenvsnow-europeancup.mp4', 'THEN VS NO
       fig('celebrate', 320, 1130, 480, INK)),
     P(4.2, h('THE WINNERS', 'h2') + s('Then: Real Madrid.', .3) + s('Now: Paris Saint-Germain.', 1.1) + m('Which era would you rather watch?', 2.0),
       fig('trophy_lift', 240, 1030, 600, INK)),
-], start=90)
+])
 
 # ====================================================================== THE STREETS WON'T FORGET
 def years(txt):
@@ -329,7 +329,7 @@ def years(txt):
 def st(text, delay=.5): return f'<div class="s r" data-d="{delay}" style="font-size:64px">{text}</div>'
 two_cups = cup(340, 1500, 420, CREAM) + cup(740, 1500, 420, CREAM) + ground(1500, CREAM)
 
-REELS.append(dict(slug='streets-forest', file='2026-12-28_0000_streets-forest.mp4', theme='ink', tag='THE STREETS WON’T FORGET', track='nostalgia.mp4', start=24, panels=[
+REELS.append(dict(slug='streets-forest', file='2026-12-28_0000_streets-forest.mp4', theme='ink', tag='THE STREETS WON’T FORGET', panels=[
     P(4.6, h('CLOUGH’S<br>FOREST') + f'<div class="s" style="font-size:68px">A club in the Second Division. 5 years later, champions of Europe twice.</div>', two_cups),
     P(6.0, years('1975') + st('Brian Clough walks in. Nottingham Forest are 13th in the Second Division.', .3), fig('manager_point', 190, 890, 760, CREAM)),
     P(5.6, years('1977') + st('They go up. Only 3rd place, but it is enough.', .3), fig('dribble', 180, 890, 760, CREAM)),
@@ -341,3 +341,18 @@ REELS.append(dict(slug='streets-forest', file='2026-12-28_0000_streets-forest.mp
     P(6.0, h('1 LEAGUE TITLE.<br>2 EUROPEAN CUPS.', 'h2') + st('No other club has won Europe’s top prize more often than its own league.', .8), two_cups),
     P(3.2, f'<div class="s" style="font-size:110px;margin-top:240px">The streets<br>won’t forget.</div>', fig('fans', 90, 920, 900, CREAM)),
 ]))
+
+# Music: (track in AUDIO_DIR, start second). No track more than twice in a batch,
+# and the two posts of a hook test pair share one.
+MUSIC = {
+    'td-charlton': ('champions', 27), 'stat-zoff': ('success', 9), 'guess-cruyff': ('feelsgood', 0),
+    'td-shilton': ('campfire', 0), 'stat-brazil': ('success', 9), 'gone-wembley': ('reflections', 60),
+    'td-athletico': ('wish', 18), 'stat-crouch': ('traka', 24),
+    'td-leeds': ('beautiful', 30), 'stat-matthews': ('traka', 24), 'origin-penalty': ('onfire', 9),
+    'td-christmas': ('campfire', 0), 'stat-cech': ('bringit', 48), 'sbt-beachball': ('overdrive', 39),
+    'td-boxingday': ('champions', 27), 'stat-sevilla': ('bringit', 48), 'tvn-europeancup': ('feelsgood', 18),
+    'td-racing': ('igotyou', 42), 'stat-cafu': ('wish', 18), 'streets-forest': ('nostalgia', 24),
+}
+for r in REELS:
+    name, start = MUSIC[r['slug']]
+    r.update(track=name + '.mp4', start=start)
