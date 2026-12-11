@@ -184,7 +184,7 @@ stat('stat-zoff', '2026-12-21_2000_stat-zoff.mp4', [
     stat_hook('40', 'HE WON THE<br>WORLD CUP<br>AT THIS AGE.', fig('trophy_lift', 330, 1130, 470, CREAM)),
     P(3.6, h('DINO ZOFF') + s('Italy’s goalkeeper and captain.', .2) + s('<span class="g">40 years and 133 days</span> in the 1982 final.', 1.0),
       goal(250, 1480, 580, CREAM, 210) + fig('keeper_ready', 230, 880, 700, CREAM)),
-    P(3.4, h('THE OLDEST<br>WINNER', 'h2') + bar('Zoff, 1982', '40', 100, True, .2) + bar('Pelé, 1958', '17', 43, False, .6),
+    P(3.4, h('OLDEST IN<br>A FINAL', 'h2') + bar('Zoff, 1982', '40', 100, True, .2) + bar('Pelé, 1958', '17', 43, False, .6),
       fig('celebrate', 300, 1110, 480, CREAM)),
 ])
 
