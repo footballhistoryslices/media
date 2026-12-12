@@ -37,7 +37,7 @@ pool('swap-leicester', '2026-12-14_0000_streets-leicester.mp4', 'THE STREETS WON
     P(6.0, years('2015') + st('Claudio Ranieri’s side start the new season at 5,000–1 to win it.', .3), fig('manager_point', 190, 890, 760, CREAM)),
     P(6.0, h('11 GAMES<br>IN A ROW', 'h2') + st('Jamie Vardy scores in every one. 13 goals, a Premier League record.', .3), fig('striker_shot', 70, 900, 740, CREAM)),
     P(5.4, h('TOP AT<br>CHRISTMAS', 'h2') + st('One year after sitting at the bottom.', .3), fig('knee_slide', 170, 900, 740, CREAM)),
-    P(6.4, h('2 MAY 2016', 'h2') + st('Chelsea hold Tottenham to 2–2. The title is Leicester’s.', .3) + m('81 points, 10 clear at the end.', 2.6), fig('trophy_lift', 190, 900, 720, CREAM).replace('stroke="#141414"', f'stroke="{CREAM}"')),
+    P(6.4, h('2 MAY 2016', 'h2') + st('Chelsea hold Tottenham to 2⁠–⁠2. The title is Leicester’s.', .3) + m('81 points, 10 clear at the end.', 2.6), fig('trophy_lift', 190, 900, 720, CREAM).replace('stroke="#141414"', f'stroke="{CREAM}"')),
     P(4.6, f'<div class="s" style="font-size:96px">The streets<br>won’t forget.</div>' + m('Where were you when Leicester became champions?', 1.0), fig('fans', 90, 940, 900, CREAM)),
 ])
 
@@ -192,7 +192,7 @@ pool('swap-womens', '2026-12-19_0000_thenvsnow-womens.mp4', 'THEN VS NOW', 'crea
 news('swap-palomita', '2026-12-19_1500_thisday-palomita.mp4', 'SUNDAY · 19 DECEMBER 1971', [
     P(3.4, h('ONE HEADER.<br>STILL<br>CELEBRATED.'), fig('header', 60, 950, 760, NI)),
     P(4.6, h('THE ROSARIO<br>DERBY', 'h2') + s('Rosario Central met great rivals Newell’s Old Boys in a semi-final.', .3) + m('It was played in Buenos Aires.', 1.8), fig('fans', 90, 960, 900, NI)),
-    P(4.4, h('ALDO POY', 'h2') + s('Early in the second half, he threw himself forward and headed in. 1–0.', .3),
+    P(4.4, h('ALDO POY', 'h2') + s('Early in the second half, he threw himself forward and headed in. 1⁠–⁠0.', .3),
       goal(140, 1560, 800, NI, 380) + fig('header', 130, 1010, 660, NI)),
     P(4.4, h('LA PALOMITA', 'h2') + s('“The little dove”. Central went on to win their first professional league title.', .3), fig('trophy_lift', 210, 990, 660, NI)),
     P(4.4, h('EVERY<br>DECEMBER', 'h2') + s('Some fans still re-stage the goal.', .3) + m('Which goal does your club still celebrate?', 1.5), fig('celebrate', 270, 1070, 540, NI)),
