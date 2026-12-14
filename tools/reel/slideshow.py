@@ -9,7 +9,7 @@ In panel html: class="r" data-d="0.5" reveals an element 0.5 s after the panel s
 Elements without class r are visible from the first frame of the panel.
 --stills renders only one PNG per panel (+ first frame and end card) and prints layout warnings.
 """
-import sys, re, pathlib, asyncio, subprocess, importlib.util, io, contextlib
+import os, sys, re, pathlib, asyncio, subprocess, importlib.util, io, contextlib
 from multiprocessing import Pool
 HERE = pathlib.Path(__file__).resolve().parent.parent          # tools/
 sys.path.insert(0, str(HERE))
@@ -18,6 +18,7 @@ with contextlib.redirect_stdout(io.StringIO()):
 CREAM, GOLD, GREEN, INK, NEWS, RED = '#F3ECDD', '#E5A93B', '#0F3B2E', '#141414', '#F1E8D4', '#C8452B'
 FD = 'file://' + str(HERE / 'node_modules/@fontsource')
 FPS, END = 30, 1.4
+ANIM = pathlib.Path(os.environ.get('ANIM_DIR', '/tmp/anim'))
 THEMES = {'news': (NEWS, '#1C1A16'), 'green': (GREEN, CREAM), 'cream': (CREAM, INK), 'ink': (INK, CREAM)}
 
 # ---------------------------------------------------------------- art helpers (coordinates on the 1080x1920 canvas)
@@ -106,8 +107,13 @@ def build(r):
     panels, t = '', 0
     for i, p in enumerate(r['panels']):
         top = p.get('top', 520 if r['theme'] == 'news' else 380)
+        art = p.get('art', '')
+        # <!--anim:name:x:y:size--> in the art places a looping pictogram animation (frames made by reel/anim.py)
+        moving = ''.join(f'<img data-anim="{n}" data-n="{len(list((ANIM / n).glob("*.png")))}" style="position:absolute;left:{x}px;top:{y}px;width:{z}px;height:{z}px">'
+                         for n, x, y, z in re.findall(r'<!--anim:(\w+):(-?\d+):(-?\d+):(\d+)-->', art))
         panels += (f'<section data-s="{t}" data-e="{t+p["dur"]}">'
-                   f'<svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">{p.get("art", "")}</svg>'
+                   f'<svg class="art" width="1080" height="1920" viewBox="0 0 1080 1920">{art}</svg>'
+                   f'<div class="mv">{moving}</div>'
                    f'<div class="tx" style="top:{top}px">{p["text"]}</div></section>')
         t = round(t + p['dur'], 3)
     total = round(t + END, 3)
@@ -115,16 +121,18 @@ def build(r):
 {fontcss}
 body{{margin:0;width:1080px;height:1920px;background:{bg};color:{ink};position:relative;overflow:hidden;font-family:Inter}}
 section{{position:absolute;inset:0}} .art{{position:absolute;left:0;top:0;overflow:visible}}
-.tx{{position:absolute;left:64px;width:876px}}
+.tx{{position:absolute;left:64px;width:876px}} .mv{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
 .h{{font:400 112px Anton;line-height:1.04}} .h2{{font:400 88px Anton;line-height:1.06}}
 .s{{font:400 58px 'DM Serif Display';line-height:1.18;margin-top:28px}} .m{{font:700 42px Inter;line-height:1.35;margin-top:26px}}
 .big{{font:400 430px Anton;line-height:1;color:{GOLD if r['theme'] in ('green','ink') else GREEN};white-space:nowrap}}
 .g{{color:{GOLD}}} .gr{{color:{GREEN}}} i{{font-style:italic}}
 </style></head><body>{panels}<div id="chrome">{chrome}</div>{endcard()}
 <script>
+const ADIR='file://{ANIM}';
 const c=x=>Math.max(0,Math.min(1,x)), f=(t,a,d)=>c((t-a)/d), eo=x=>1-Math.pow(1-x,3);
 const S=[...document.querySelectorAll('section')], TOTAL={total}, TE={t};
 function setT(t){{
+ const wait=[];
  S.forEach((s,i)=>{{
   const a=+s.dataset.s, e=+s.dataset.e, u=t-a;
   const v=(i==0?1:f(t,a,.22))*(i==S.length-1?1:1-f(t,e-.18,.18));
@@ -133,11 +141,14 @@ function setT(t){{
   const k=c(u/(e-a)), art=s.querySelector('.art');
   art.style.transformOrigin=i%2?'40% 70%':'60% 70%';
   art.style.transform=`scale(${{i%2?1.05-0.05*k:1+0.05*k}})`;
+  const mv=s.querySelector('.mv'); mv.style.transformOrigin=art.style.transformOrigin; mv.style.transform=art.style.transform;
+  mv.querySelectorAll('img').forEach(el=>{{const n=+el.dataset.n, j=Math.max(0,Math.round(u*30))%n, src=ADIR+'/'+el.dataset.anim+'/'+String(j).padStart(4,'0')+'.png'; if(el.getAttribute('src')!==src){{el.src=src; wait.push(el.decode());}}}});
   s.querySelectorAll('.r').forEach(el=>{{const p=eo(f(u,+el.dataset.d||0,.32)); el.style.opacity=p; el.style.transform=`translateY(${{(1-p)*26}}px)`;}});
   s.querySelectorAll('[data-w]').forEach(el=>{{el.style.width=(eo(f(u,+el.dataset.d||0,.8))*el.dataset.w)+'%';}});
  }});
  const q=f(t,TE-0.05,.3), end=document.getElementById('end');
  end.style.display=q>0?'block':'none'; end.style.opacity=q;
+ return Promise.all(wait).then(()=>true);
 }}
 const END={END};
 setT(0);
@@ -175,11 +186,13 @@ async def run(r, d, stills):
         else:
             start = r.get('start', 0)
             out = pathlib.Path(d.OUT_DIR) / r['file']
-            ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-',
+            sound = (['-i', r['audio_from'], '-map', '0:v', '-map', '1:a', '-c:a', 'copy'] if r.get('audio_from') else [
                 '-ss', str(start), '-t', str(total), '-i', str(pathlib.Path(d.AUDIO_DIR) / r['track']),
                 '-map', '0:v', '-map', '1:a', '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,afade=t=in:d=0.12,afade=t=out:st={total-0.6}:d=0.6',
-                '-t', str(total), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
-                '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)
+                '-c:a', 'aac', '-b:a', '160k'])
+            ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-',
+                *sound, '-t', str(total), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p',
+                '-movflags', '+faststart', str(out)], stdin=subprocess.PIPE)
             for i in range(round(total * FPS)):
                 await pg.evaluate(f'setT({i / FPS})')
                 ff.stdin.write(await pg.screenshot(type='jpeg', quality=93))
