@@ -51,6 +51,11 @@ worked example (20 reels). Run from `tools/` with `SCRATCH` set (audio in `$SCRA
 `--stills` writes one PNG per panel and prints art/text overlap warnings. A full batch takes about 8 minutes,
 so run it in the background. `reel/quiz_dec23.html` is the quiz template with the question of 23 Dec 2026.
 
+Moving pictograms: `ANIM_DIR=dir/anim` points at frames made from the project's `03 Animations/*.mp4` with
+`python3 reel/anim.py <dir with mp4s> <dir>/anim celebrate striker_shot ...` (cream, for dark themes) and the same
+with `--ink` (dark, folders `<name>_ink`, for the news and cream themes). `reels_dec28.py` shows the pattern: its `fig()` returns an
+animation marker, and a closing question or send line is added as the last panel of every reel.
+
 ## Conventions
 
 - Media file names: `<date>_<HHMM>_<name>.<ext>` using the day and time the post goes out, in the

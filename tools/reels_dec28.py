@@ -3,10 +3,21 @@ usage: python3 reel/slideshow.py reels_dec28.py [slug ...] [--stills]
 Helpers come from reels_dec21.py (fig, far, man, tally, mystery, ...)."""
 import os
 from slideshow import fig as _fig, ground, goal, ball, cup, board, bar, CREAM, GOLD, GREEN, INK, RED
-from reels_dec21 import (fig, far, man, P, h, s, m, tally, stadium, mystery, clue, years, st, two_cups,
+from reels_dec21 import (far, man, P, h, s, m, tally, stadium, mystery, clue, years, st, two_cups,
                          stat_hook, NI)
 
 SCRATCH = os.environ.get('SCRATCH', '/tmp')
+os.environ.setdefault('ANIM_DIR', SCRATCH + '/anim')   # frames made by reel/anim.py (cream) and reel/anim.py --ink (dark, folders *_ink)
+ANIMATED = {'celebrate', 'striker_shot', 'header', 'knee_slide', 'fans', 'trophy_lift', 'dribble', 'manager_point', 'keeper_save', 'keeper_dive'}
+
+def fig(name, x, y, size, ink=INK, k=None):
+    """Moving pictogram (same placement as reels_dec21.fig: players big and close). The loop restarts with each panel."""
+    k = k or (1.2 if size >= 440 else 1.0)
+    n = round(size * k); feet = y + size * 560 / 600; cx = x + size / 2
+    nm = 'keeper_save' if name == 'keeper_dive' else name
+    nm += '_ink' if ink in (INK, NI) else ''
+    return f'<!--anim:{nm}:{round(max(-40, min(1120 - n, cx - n / 2)))}:{round(feet - n * 560 / 600)}:{n}-->'
+
 OUT_DIR, AUDIO_DIR, STILLS_DIR = SCRATCH + '/out', SCRATCH + '/audio', SCRATCH + '/stills'
 REELS = []
 
@@ -252,6 +263,21 @@ REELS.append(dict(slug='streets-liverpool', file='2027-01-04_0000_streets-istanb
     P(6.0, years('PENALTIES') + st2('Dudek saved from Pirlo, then from Shevchenko. Liverpool won 3–2.', .3) + m('Liverpool were champions of Europe.', 2.6), G('trophy_lift', 190, 1000, 700)),
     P(3.4, f'<div class="s" style="font-size:110px;margin-top:240px">The streets<br>won’t forget.</div>', G('fans', 90, 920, 900)),
 ]))
+
+# ---------------------------------------------------------------- the closing question or send line goes on screen too
+_ns = {}; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'posts_dec28.py')).read(), _ns)
+CLOSER = {p['slug']: p['caption'].split('\n\n')[2] for p in _ns['P']}
+for r in REELS:
+    q = CLOSER[r['slug']]
+    send = q.startswith('Send')
+    ink = {'news': NI, 'cream': INK}.get(r['theme'], CREAM)
+    col = GREEN if r['theme'] in ('news', 'cream') else GOLD
+    pose = ('manager_point', 150, 1010, 640) if send else (('fans', 90, 1000, 900) if r['theme'] in ('news', 'cream') else ('celebrate', 270, 1040, 560))
+    panel = P(3.0, f'<div class="{"h" if len(q) <= 40 else "h2"}" style="color:{col}">{q.upper()}</div>', fig(*pose[:4], ink), top=(520 if r['theme'] == 'news' else 380))
+    if r['slug'] == 'streets-liverpool':
+        r['panels'].insert(len(r['panels']) - 1, panel)       # the streets line stays last
+    else:
+        r['panels'].append(panel)
 
 # ---------------------------------------------------------------- music: (track in AUDIO_DIR, start second)
 MUSIC = {
